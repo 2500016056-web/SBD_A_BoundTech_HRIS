@@ -11,10 +11,16 @@ class Kandidat extends Model
 
     // @dbml-sync:table-property
     protected $table = 'kandidat';
+    protected $primaryKey = 'id_kandidat';
     // @enddbml-sync:table-property
+
+    public $incrementing = false;
+
+    public $timestamps = false;
 
     // @dbml-sync:fillable
     protected $fillable = [
+        'id_kandidat',
         'nama',
 		'nik',
 		'email',

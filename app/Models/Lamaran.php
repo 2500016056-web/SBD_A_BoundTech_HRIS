@@ -11,10 +11,16 @@ class Lamaran extends Model
 
     // @dbml-sync:table-property
     protected $table = 'lamaran';
+    protected $primaryKey = 'id_lamaran';
     // @enddbml-sync:table-property
+
+    public $incrementing = false;
+
+    public $timestamps = false;
 
     // @dbml-sync:fillable
     protected $fillable = [
+        'id_lamaran',
         'id_kandidat',
 		'id_lowongan',
 		'id_recruiter',

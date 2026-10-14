@@ -11,10 +11,16 @@ class Lowongan extends Model
 
     // @dbml-sync:table-property
     protected $table = 'lowongan';
+    protected $primaryKey = 'id_lowongan';
     // @enddbml-sync:table-property
+
+    public $incrementing = false;
+
+    public $timestamps = false;
 
     // @dbml-sync:fillable
     protected $fillable = [
+        'id_lowongan',
         'id_posisi',
 		'id_departemen',
 		'id_cabang',
@@ -50,12 +56,12 @@ class Lowongan extends Model
         return $this->belongsTo(Cabang::class, 'id_cabang', 'id_cabang');
     }
 
-    public function pengguna()
+    public function pengaju()
     {
         return $this->belongsTo(Pengguna::class, 'id_pengaju', 'id_pengguna');
     }
 
-    public function pengguna()
+    public function pembuka()
     {
         return $this->belongsTo(Pengguna::class, 'id_pembuka', 'id_pengguna');
     }

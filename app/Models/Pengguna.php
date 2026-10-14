@@ -11,10 +11,16 @@ class Pengguna extends Model
 
     // @dbml-sync:table-property
     protected $table = 'pengguna';
+    protected $primaryKey = 'id_pengguna';
     // @enddbml-sync:table-property
+
+    public $incrementing = false;
+
+    public $timestamps = false;
 
     // @dbml-sync:fillable
     protected $fillable = [
+        'id_pengguna',
         'nama',
 		'email',
 		'akun',
