@@ -14,6 +14,10 @@ class PenggunaFactory extends Factory
 {
     protected $model = Pengguna::class;
 
+    private ?array $cabangIds = null;
+
+    private ?array $departemenIds = null;
+
     /**
      * Define the model's default state.
      *
@@ -21,6 +25,9 @@ class PenggunaFactory extends Factory
      */
     public function definition(): array
     {
+        $this->cabangIds ??= Cabang::query()->pluck('id_cabang')->all();
+        $this->departemenIds ??= Departeman::query()->pluck('id_departemen')->all();
+
         return [
             'id_pengguna' => fake()->unique()->numberBetween(1, 2_147_483_647),
             'nama' => fake()->name(),
@@ -28,8 +35,8 @@ class PenggunaFactory extends Factory
             'akun' => fake()->unique()->userName(),
             'peran' => fake()->randomElement(['admin', 'recruiter', 'interviewer']),
             'status_akun' => fake()->randomElement(['aktif', 'nonaktif']),
-            'id_cabang' => Cabang::query()->inRandomOrder()->value('id_cabang'),
-            'id_departemen' => Departeman::query()->inRandomOrder()->value('id_departemen'),
+            'id_cabang' => $this->cabangIds === [] ? null : fake()->randomElement($this->cabangIds),
+            'id_departemen' => $this->departemenIds === [] ? null : fake()->randomElement($this->departemenIds),
         ];
     }
 }
