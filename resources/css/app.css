@@ -4,6 +4,133 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --animate-pop: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    --animate-shimmer: shimmer 1.25s ease-in-out infinite;
+
+    @keyframes pop {
+        0% { opacity: 0; transform: scale(0.75); }
+        70% { opacity: 1; transform: scale(1.05); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(350%); }
+    }
+}
+
+/*
+ * Token warna Clearday. Nilai :root identik dengan hex lama, jadi halaman yang
+ * tidak memakai .cd-dark (mis. dashboard monitor) tampil persis seperti sebelumnya.
+ */
+:root,
+.cd-dark .cd-on-brand {
+    --cd-bg: #FCFCFE;
+    --cd-card: #FFFFFF;
+    --cd-surface: #EEF2F8;
+    --cd-tint: #DCEBFD;
+    --cd-ink: #0B1220;
+    --cd-muted: #5A6475;
+    --cd-subtle: #7C8799;
+    --cd-primary: #1257E3;
+    --cd-accent: #1257E3;
+    --cd-accent-hover: #0E46BD;
+    --cd-inverse: #0B1220;
+    --cd-inverse-hover: #1B2740;
+    --cd-success-bg: #DFF5E4;
+    --cd-success: #176B39;
+    --cd-danger-bg: #FDE7E5;
+    --cd-danger: #C5221F;
+    --cd-line-rgb: 11, 18, 32;
+    --cd-highlight: rgba(255, 255, 255, 0.85);
+    --cd-wash: linear-gradient(to top, rgba(220, 235, 253, 0.5) 0%, rgba(255, 255, 255, 0) 45%);
+    --cd-wash-strong: linear-gradient(to top, rgba(220, 235, 253, 0.55) 0%, rgba(255, 255, 255, 0) 45%);
+}
+
+/*
+ * Permukaan biru (hero & kartu penutup). Sengaja di luar blok di atas supaya
+ * .cd-on-brand tidak mengembalikannya ke versi terang saat mode gelap.
+ */
+:root {
+    --cd-sky: linear-gradient(180deg, #1552C8 0%, #1B63D6 60%, #4A90EA 100%);
+    --cd-sky-veil: linear-gradient(180deg, rgba(21, 82, 200, 0.72) 0%, rgba(21, 82, 200, 0.52) 46%, rgba(21, 82, 200, 0) 72%);
+    --cd-cta: linear-gradient(180deg, #1552C8 0%, #1B63D6 100%);
+    --cd-cta-panel: rgba(23, 89, 206, 0.75);
+    --cd-cta-ring: rgba(255, 255, 255, 0);
+}
+
+.cd-dark {
+    --cd-bg: #0B1018;
+    --cd-card: #121926;
+    --cd-surface: #18212F;
+    --cd-tint: #15284A;
+    --cd-ink: #E8EDF5;
+    --cd-muted: #9AA6B8;
+    --cd-subtle: #6E7A8D;
+    --cd-primary: #2F6CF0;
+    --cd-accent: #7EAEFF;
+    --cd-accent-hover: #A9C8FF;
+    --cd-inverse: #263248;
+    --cd-inverse-hover: #31405A;
+    --cd-success-bg: #10291B;
+    --cd-success: #5CCB8A;
+    --cd-danger-bg: #331415;
+    --cd-danger: #FF8A80;
+    --cd-line-rgb: 232, 237, 245;
+    --cd-highlight: rgba(255, 255, 255, 0.06);
+    --cd-wash: linear-gradient(to top, rgba(47, 108, 240, 0.1) 0%, rgba(18, 25, 38, 0) 45%);
+    --cd-wash-strong: linear-gradient(to top, rgba(47, 108, 240, 0.12) 0%, rgba(18, 25, 38, 0) 45%);
+    /* Hero gelap: biru tua yang menurun ke arah --cd-bg agar lengkungannya tidak "menabrak". */
+    --cd-sky: linear-gradient(180deg, #0E2A6B 0%, #113683 48%, #10285E 100%);
+    --cd-sky-veil: linear-gradient(180deg, rgba(8, 18, 44, 0.55) 0%, rgba(8, 18, 44, 0.3) 46%, rgba(8, 18, 44, 0) 72%);
+    --cd-cta: linear-gradient(180deg, #113683 0%, #0E2A6B 100%);
+    --cd-cta-panel: rgba(9, 22, 54, 0.45);
+    --cd-cta-ring: rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+}
+
+/* Transisi warna singkat saat tema diganti (dipasang ~420 ms oleh useTheme). */
+.cd-theme-switching,
+.cd-theme-switching * {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+    transition-duration: 320ms !important;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Dialog konfirmasi (ConfirmDialog.jsx): muncul halus dari sedikit di bawah. */
+.cd-dialog[open] {
+    animation: cd-dialog-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cd-dialog[open]::backdrop {
+    animation: cd-backdrop-in 220ms ease-out;
+}
+
+@keyframes cd-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+}
+
+@keyframes cd-backdrop-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cd-dialog[open],
+    .cd-dialog[open]::backdrop {
+        animation: none;
+    }
+
+    .cd-theme-switching,
+    .cd-theme-switching * {
+        transition: none !important;
+    }
 }
