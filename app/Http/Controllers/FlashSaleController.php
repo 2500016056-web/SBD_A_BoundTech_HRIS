@@ -392,8 +392,18 @@ class FlashSaleController extends Controller
                     'version'       => 1,
                 ]);
 
+            // Hanya lamaran dari simulasi (tanpa recruiter). Lamaran asli lowongan ini
+            // punya riwayat tahap dan interview, jadi tidak boleh ikut terhapus.
             DB::table('lamaran')
                 ->where('id_lowongan', self::ID_LOWONGAN)
+                ->whereNull('id_recruiter')
+                ->delete();
+
+            DB::table('kandidat')
+                ->where('email', 'like', '%@simulasi.local')
+                ->whereNotExists(fn ($query) => $query->selectRaw('1')
+                    ->from('lamaran')
+                    ->whereColumn('lamaran.id_kandidat', 'kandidat.id_kandidat'))
                 ->delete();
         });
 
